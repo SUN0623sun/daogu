@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言室 - 鼓捣社区</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 顶部标题栏 */
+        .header {
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        /* 聊天区域 */
+        .chat-container {
+            padding: 20px;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message-left {
+            align-items: flex-start;
+        }
+        
+        .message-right {
+            align-items: flex-end;
+        }
+        
+        .message-user {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 5px;
+            padding: 0 10px;
+            font-weight: 500;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            position: relative;
+            word-wrap: break-word;
+        }
+        
+        .message-left .message-content {
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .message-right .message-content {
+            background-color: #444; /* 改为深灰色 */
+            color: #fff;
+        }
+        
+        /* 消息气泡的小三角 */
+        .message-left .message-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -6px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-right: 6px solid #e0e0e0;
+        }
+        
+        .message-left .message-content::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-right: 6px solid #fff;
+        }
+        
+        .message-right .message-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -6px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 6px solid #444; /* 改为深灰色 */
+        }
+        
+        /* 加粗关键词 */
+        .keyword {
+            font-weight: bold;
+        }
+        
+        /* 表情样式 */
+        .emoji {
+            font-size: 16px;
+            margin: 0 2px;
+        }
+        
+        /* 聊天日期 */
+        .chat-date {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin: 20px 0;
+            padding: 5px 0;
+        }
+        
+        /* 底部区域 */
+        .bottom-area {
+            padding: 15px 20px;
+            border-top: 1px solid #e0e0e0;
+            background-color: #fff;
+            text-align: center;
+        }
+        
+        .back-button {
+            background-color: transparent;
+            color: #666;
+            border: 1px solid #e0e0e0;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                box-shadow: none;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <div class="header">
+            <h1>"留言"主题：百草护肤事业运势咨询</h1>
+        </div>
+        
+        <!-- 聊天区域 -->
+        <div class="chat-container" id="chatContainer">
+            <!-- 聊天日期 -->
+            <div class="chat-date">2023/06/23</div>
+            
+            <!-- 左侧消息示例 -->
+            <div class="message message-left">
+                <div class="message-user">弘一法师</div>
+                <div class="message-content">
+                    施主好。<span class="emoji">🙏</span>
+                </div>
+            </div>
+            
+            <!-- 右侧消息示例 -->
+            <div class="message message-right">
+                <div class="message-user">AAA百草水乳王姐</div>
+                <div class="message-content">
+                    法师您好！我想看看自己的事业运！我现在在推广一个牌子叫做百草护肤，想让您帮忙看看这个牌子未来发展如何！
+                </div>
+            </div>
+            
+            <div class="message message-left">
+                <div class="message-user">弘一法师</div>
+                <div class="message-content">
+                    施主您好！刚才我用最新的科技生成的网站，现起一卦。<span class="keyword">火在天上</span>，明烛四方，正象征天命所归，日丽中天。因此在下看来，这个护肤品可谓是顺天应时的产品，大获成功是在所难免的<span class="emoji">👍👍👍</span>
+                </div>
+            </div>
+            
+            <div class="message message-right">
+                <div class="message-user">AAA百草水乳王姐</div>
+                <div class="message-content">
+                    那太好了！刚才我注意到法师所用的留言号是六个六，是不是六六大顺哦<span class="emoji">😊</span>
+                </div>
+            </div>
+            
+            <div class="message message-left">
+                <div class="message-user">弘一法师</div>
+                <div class="message-content">
+                    佛家说：一切相逢皆是缘，这说明施主和我能量是十分契合的，才能起心动念，有所感应。国家科技发展是大势所趋，在下也在跟着不断进步，试着将科技和传统文化结合。从这点来说，您的产品和在下的理念是一样的，都是将科技和文化融入在一起。随喜赞叹！可惜，我的网站吸引的年轻人太少了。世风日下呀。
+                </div>
+            </div>
+            
+            <div class="message message-right">
+                <div class="message-user">AAA百草水乳王姐</div>
+                <div class="message-content">
+                    法师说得太对了！<span class="emoji">🌹🌹🌹</span>
+                </div>
+            </div>
+            
+            <div class="message message-right">
+                <div class="message-user">AAA百草水乳王姐</div>
+                <div class="message-content">
+                    有句话叫走在一起是缘分，一起在走是幸福！我们百草的很多家人们都是修行之人，可惜这个世界上得到大圆满的人太少了，没人能当指导！您看既然投缘，能不能请您周日来做个活动，给我们的家人们宣传一下？<span class="emoji">😊</span>
+                </div>
+            </div>
+            
+            <div class="message message-right">
+                <div class="message-user">AAA百草水乳王姐</div>
+                <div class="message-content">
+                    顺便，您可以把我们的产品活动详情挂在网站首页，也让大家多了解了解您的主张！<span class="emoji">💪💪💪</span>
+                </div>
+            </div>
+            
+            <div class="message message-left">
+                <div class="message-user">弘一法师</div>
+                <div class="message-content">
+                    多谢施主。<span class="emoji">🙏</span>我这就把网站链接发给您
+                </div>
+            </div>
+            
+            <div class="message message-right">
+                <div class="message-user">AAA百草水乳王姐</div>
+                <div class="message-content">
+                    看到这里的百草家人们，去法师的网站了解活动详细信息哦！咱们一起做大做强！
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部区域 -->
+        <div class="bottom-area">
+            <button class="back-button" onclick="window.history.back()">返回主页</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chatContainer');
+            
+            // 初始滚动到底部
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        });
+    </script>
+</body>
+</html>
